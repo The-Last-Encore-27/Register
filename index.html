@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encore 27 — Registration & Terms</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: #0b0b0f;
+      color: #f3f4f6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal {
+      background: #14141c;
+      border: 1px solid #272736;
+      border-radius: 14px;
+      max-width: 560px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+    .badge {
+      display: inline-block;
+      background: #e11d48;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 22px; margin-bottom: 6px; color: #ffffff; }
+    .subtitle { font-size: 13px; color: #9ca3af; margin-bottom: 16px; }
+    .terms-box {
+      background: #0d0d13;
+      border: 1px solid #262635;
+      border-radius: 10px;
+      height: 280px;
+      overflow-y: auto;
+      padding: 16px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #d1d5db;
+    }
+    .terms-box p { margin-bottom: 12px; }
+    .terms-box strong { color: #ffffff; }
+    .scroll-hint {
+      font-size: 12px;
+      color: #f59e0b;
+      margin-top: 8px;
+      text-align: center;
+      transition: opacity 0.2s;
+    }
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 16px;
+      font-size: 13.5px;
+      color: #e5e7eb;
+    }
+    .consent-row input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: #e11d48;
+      cursor: pointer;
+    }
+    .consent-row input:disabled { cursor: not-allowed; }
+    .btn {
+      margin-top: 18px;
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      background: #e11d48;
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+    }
+    .btn:disabled {
+      background: #272736;
+      color: #6b7280;
+      cursor: not-allowed;
+    }
+    .btn:not(:disabled):hover { background: #be123c; }
+  </style>
+</head>
+<body>
+  <div class="modal">
+    <span class="badge">Mandatory Agreement</span>
+    <h1>Encore 27 — Terms & Conditions</h1>
+    <p class="subtitle">Please scroll through and read all 10 clauses below before proceeding to the registration form.</p>
+
+    <div class="terms-box" id="termsBox">
+      <p>By registering and completing payment, participants agree to abide by the following terms:</p>
+      <p><strong>1. Non-Refundable Payments & Transfers:</strong> All payments are strictly non-refundable regardless of a participant's inability to attend. Confirmed registrations may only be transferred to another individual with prior approval from the Management Team, subject to list and signature verification.</p>
+      <p><strong>2. Force Majeure & Rescheduling:</strong> In the event of political unrest, hartals/strikes, public safety threats, government restrictions, or unforeseen emergencies, the organizers reserve the right to reschedule the event. All updates will be communicated via official channels.</p>
+      <p><strong>3. Registration Confirmation:</strong> A spot is only confirmed upon verified bKash payment AND accurate submission of the registration form with the valid Transaction ID (TrxID).</p>
+      <p><strong>4. Accuracy & Fraud Prevention:</strong> Each registration corresponds to one individual. Submitting false, duplicate, or unverifiable TrxIDs will result in immediate disqualification without refund. <em>(If you made an accidental entry error after paying, contact Management directly for manual verification.)</em></p>
+      <p><strong>5. Prohibited Items:</strong> Cigarettes, vapes/e-cigarettes, alcohol, narcotics, sharp objects, weapons, or any hazardous/illegal substances are strictly forbidden inside the venue. Bag and security checks will be enforced at entry.</p>
+      <p><strong>6. Public Decorum & Conduct:</strong> In respect of local cultural and social norms, participants must maintain public modesty and refrain from any inappropriate public displays of affection (PDA) or indecent behavior.</p>
+      <p><strong>7. Crowd Order & Zero Tolerance:</strong> Creating disturbances, inciting mob behavior, harassment, or disobeying security and organizer instructions will result in immediate expulsion from the venue without refund, and authorities may be notified if necessary.</p>
+      <p><strong>8. Personal Liability & Right of Admission:</strong> Participants are solely responsible for their personal belongings. The Management Team is not liable for any loss, theft, or injury resulting from personal negligence, and reserves the absolute right to refuse or revoke entry to maintain event safety.</p>
+      <p><strong>9. Photography & Videography:</strong> Photography and videography will take place during the event for documentation, memories, and promotional purposes. By attending, participants consent to being photographed or recorded and grant the organizers the right to use this media across official platforms.</p>
+      <p><strong>10. Acceptance of Terms:</strong> By submitting the registration form and completing payment, participants acknowledge that they have read, understood, and agreed to abide by all the Terms & Conditions stated above.</p>
+    </div>
+
+    <div class="scroll-hint" id="scrollHint">↓ Scroll to the bottom of the terms to unlock the checkbox</div>
+
+    <label class="consent-row">
+      <input type="checkbox" id="agreeCheck" disabled />
+      <span>I have read and agree to abide by all the Encore 27 Terms & Conditions above.</span>
+    </label>
+
+    <button class="btn" id="proceedBtn" disabled>Proceed to Registration Form</button>
+  </div>
+
+  <script>
+    const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSci8JVC3-zT7-DAAF8qc6hkeqW5PejK4W7qjSEdFrJpKE0rVQ/viewform?usp=dialog";
+    const termsBox = document.getElementById("termsBox");
+    const agreeCheck = document.getElementById("agreeCheck");
+    const proceedBtn = document.getElementById("proceedBtn");
+    const scrollHint = document.getElementById("scrollHint");
+
+    function checkScroll() {
+      if (termsBox.scrollTop + termsBox.clientHeight >= termsBox.scrollHeight - 12) {
+        agreeCheck.disabled = false;
+        scrollHint.style.opacity = "0";
+      }
+    }
+
+    termsBox.addEventListener("scroll", checkScroll);
+    window.addEventListener("load", checkScroll);
+
+    agreeCheck.addEventListener("change", () => {
+      proceedBtn.disabled = !agreeCheck.checked;
+    });
+
+    proceedBtn.addEventListener("click", () => {
+      if (agreeCheck.checked) {
+        window.location.href = FORM_URL;
+      }
+    });
+  </script>
+</body>
+</html>
